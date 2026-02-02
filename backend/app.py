@@ -10,22 +10,20 @@ from typing import List, Optional
 from datetime import datetime
 import io
 
-# Setup Paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ARTIFACTS_DIR = os.path.join(BASE_DIR, "artifacts")
 
 app = FastAPI(title="Netflix Churn Prediction API")
 
-# CORS
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all for dev
+    allow_origins=["*"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Global Artifacts
 artifacts = {}
 
 @app.on_event("startup")
@@ -41,7 +39,6 @@ def load_artifacts():
     except Exception as e:
         print(f"Error loading artifacts: {e}")
 
-# Input Schema
 class UserInput(BaseModel):
     Age: int
     Subscription_Type: str
@@ -50,7 +47,7 @@ class UserInput(BaseModel):
     Favorite_Genre: str
     Watch_Time_Hours: float
     Country: str
-    Last_Login: str  # Format: "YYYY-MM-DD"
+    Last_Login: str  
 
 def preprocess_input(data: pd.DataFrame) -> pd.DataFrame:
     df = data.copy()

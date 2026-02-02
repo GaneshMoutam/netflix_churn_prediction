@@ -8,7 +8,6 @@ const BatchUpload = () => {
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    // Pagination State
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 100;
 
@@ -22,7 +21,7 @@ const BatchUpload = () => {
         try {
             const res = await predictBatch(file);
             setResults(res);
-            setCurrentPage(1); // Reset to first page on new upload
+            setCurrentPage(1);
         } catch (error) {
             console.error("Upload failed", error);
         } finally {
@@ -30,7 +29,6 @@ const BatchUpload = () => {
         }
     };
 
-    // Pagination Logic
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = results ? results.results.slice(indexOfFirstItem, indexOfLastItem) : [];
@@ -44,7 +42,6 @@ const BatchUpload = () => {
                 <h2 className="text-2xl font-bold mb-2">Batch Prediction</h2>
                 <p className="text-gray-400 text-sm mb-6">Analyze 1000+ users instantly to identify at-risk segments.</p>
 
-                {/* Upload Zone */}
                 <div className="border-2 border-dashed border-white/10 rounded-xl p-10 hover:border-red-500/50 transition-colors cursor-pointer relative group">
                     <input type="file" accept=".csv" onChange={handleFileChange}
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
@@ -61,7 +58,6 @@ const BatchUpload = () => {
                     </button>
                 )}
 
-                {/* Results Table */}
                 {results && (
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-10 text-left">
                         <div className="flex justify-between items-center mb-4">
@@ -115,7 +111,6 @@ const BatchUpload = () => {
                             </table>
                         </div>
 
-                        {/* Pagination Controls */}
                         {totalPages > 1 && (
                             <div className="flex justify-between items-center mt-6 border-t border-white/5 pt-4">
                                 <p className="text-xs text-gray-500">

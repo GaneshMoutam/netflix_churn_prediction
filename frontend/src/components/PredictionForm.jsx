@@ -153,7 +153,6 @@ const PredictionForm = () => {
                             </div>
                         </div>
 
-                        {/* Impact Score Explanation */}
                         <div className="w-full text-left bg-zinc-900/80 rounded-xl p-4 mt-4 border border-white/5">
                             <h4 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">What is "Impact Score"?</h4>
                             <p className="text-xs text-gray-500 leading-relaxed">

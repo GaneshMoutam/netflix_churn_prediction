@@ -15,14 +15,12 @@ const Dashboard = () => {
     });
 
     useEffect(() => {
-        // Fetch real insights if available
     }, []);
 
     const COLORS = ['#22c55e', '#eab308', '#ef4444'];
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* KPI Cards */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 className="bg-zinc-900/50 backdrop-blur-md p-6 rounded-2xl border border-white/5">
                 <h3 className="text-gray-400 text-sm uppercase tracking-wider flex items-center gap-2">
@@ -55,7 +53,6 @@ const Dashboard = () => {
                 </div>
             </motion.div>
 
-            {/* Charts */}
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}
                 className="col-span-1 lg:col-span-2 bg-zinc-900/50 p-6 rounded-2xl border border-white/5 min-h-[300px]">
                 <div className="flex justify-between items-end mb-4">

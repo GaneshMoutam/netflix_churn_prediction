@@ -22,9 +22,10 @@ You need to run **two separate terminals** (one for the backend API, one for the
 This serves the Machine Learning model and prediction endpoints.
 
 ```powershell
+# Open Terminal 1
 cd backend
 python -m pip install -r requirements.txt
-python train_model.py  # Run this once to train and save the model artifacts
+python train_model.py
 uvicorn app:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -32,6 +33,7 @@ uvicorn app:app --reload --host 0.0.0.0 --port 8000
 This runs the React Dashboard.
 
 ```powershell
+# Open Terminal 2
 cd frontend
 npm install
 npm run dev

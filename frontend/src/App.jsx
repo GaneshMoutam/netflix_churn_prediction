@@ -10,11 +10,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-red-500 selection:text-white pb-20">
-      {/* Background Gradient */}
       <div className="fixed inset-0 bg-gradient-to-br from-black via-zinc-900 to-black -z-10" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_top_left,rgba(220,38,38,0.15),transparent_50%)] -z-10" />
 
-      {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-lg border-b border-white/5 bg-black/50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -49,7 +47,6 @@ function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-12">
         <AnimatePresence mode="wait">
           <motion.div
