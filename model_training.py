@@ -118,6 +118,10 @@ print("\nXGBoost ROC-AUC Score:", roc_auc_score(y_test, y_proba))
 explainer = shap.Explainer(xgb_model.predict_proba, x_train)
 shap_values = explainer(x_test)
 
+# SHAP Plots (optional interactive output often doesn't render in scripts, but saving code for reference)
+# shap.summary_plot(shap_values[:, :, 1], x_test)
+# shap.summary_plot(shap_values[:, :, 1], x_test, plot_type="bar")
+
 user_idx = 7 
 force_plot = shap.force_plot(
     shap_values.base_values[user_idx][1],
